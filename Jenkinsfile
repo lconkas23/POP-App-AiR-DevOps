@@ -20,6 +20,11 @@ pipeline {
         string(name: 'TESTER_GROUPS', defaultValue: 'testers', description: 'Firebase App Distribution grupa testera')
     }
 
+    environment {
+        // Firebase CLI je instaliran globalno preko npm-a; Jenkins servis ne vidi korisnički PATH
+        PATH = "C:\\Program Files\\nodejs;C:\\Users\\lukac\\AppData\\Roaming\\npm;${env.PATH}"
+    }
+
     options {
         timestamps()
         buildDiscarder(logRotator(numToKeepStr: '10'))
